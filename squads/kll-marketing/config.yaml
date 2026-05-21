@@ -1,0 +1,118 @@
+squad:
+  id: kll-marketing
+  name: Squad Marketing
+  version: 1.0.0
+  owner: leonardo@kll
+  layer: L2
+  director: dir-marketing
+  qa_agent: qa-marketing
+  description: >
+    Squad de execução de marketing para clientes KLL. Estratégia, copy, arte,
+    social, tráfego pago, SEO e análise de performance — operando com
+    especialista único por etapa, gate humano obrigatório e contexto isolado
+    por cliente.
+
+agents:
+  - id: mkt-strategist
+    file: agents/mkt-strategist.md
+    role: Estratégia, planejamento e calendário editorial
+  - id: mkt-copy
+    file: agents/mkt-copy.md
+    role: Redação publicitária e copywriting com voz de marca do cliente
+  - id: mkt-art-director
+    file: agents/mkt-art-director.md
+    role: Direção de arte e briefing visual para designers / IA generativa
+  - id: mkt-social
+    file: agents/mkt-social.md
+    role: Gestão de redes sociais e adaptação de peças por canal
+  - id: mkt-traffic
+    file: agents/mkt-traffic.md
+    role: Tráfego pago (Meta Ads, Google Ads) — briefing e leitura
+  - id: mkt-seo
+    file: agents/mkt-seo.md
+    role: SEO técnico + conteúdo de busca (keyword research, on-page)
+  - id: mkt-analyst
+    file: agents/mkt-analyst.md
+    role: Métricas, relatórios e performance consolidada
+
+dependencies:
+  upstream:
+    - layer: L0
+      agent: kll-master
+    - layer: L1
+      agent: dir-marketing
+  downstream:
+    - layer: L3
+      agent: qa-marketing
+    - layer: L5
+      agents: [comm-clickup, comm-drive, comm-telegram, comm-gmail]
+  context:
+    - layer: L4
+      agent: mem-context-loader
+
+stack:
+  llm: anthropic-claude-sonnet
+  orchestration: kll-master
+  state: clickup
+  storage: gdrive
+  rag: qdrant
+  observability: langfuse
+
+tasks:
+  - criar-carrossel-instagram
+  - briefing-campanha-trafego
+  - relatorio-mensal-performance
+  - calendario-editorial-mensal
+
+templates:
+  - carrossel-instagram
+  - relatorio-performance
+  - briefing-campanha
+  - calendario-editorial
+
+checklists:
+  - qa-marketing
+
+orchestration_agents:
+  director:
+    id: dir-marketing
+    file: agents/dir-marketing.md
+    layer: L1
+  orchestrator:
+    id: squad-orchestrator
+    file: agents/squad-orchestrator.md
+    layer: L2-orchestrator
+  qa:
+    id: qa-marketing
+    file: agents/qa-marketing.md
+    layer: L3
+
+orchestration:
+  mode: linear-pipeline       # Fase 5: 4 agentes + qa (mkt-art-director promovido pro pipeline)
+  sequence:                   # ATIVO no e2e (Fase 5+)
+    - mkt-strategist          # wave 1: estrategia.md
+    - mkt-copy                # wave 2: copy.md
+    - mkt-art-director        # wave 3: images/ + slides-manifest.md (Imagen 3 via Gemini API)
+    - mkt-analyst             # wave 4: analise.md
+  bench:                      # refined mas FORA da sequence default — usados em waves futuras
+    - mkt-social
+    - mkt-traffic
+    - mkt-seo
+  resume_map:
+    Briefing: mkt-strategist
+    Pesquisa: mkt-strategist
+    Execução: mkt-copy
+    Arte: mkt-art-director    # Fase 5: novo entry no resume_map
+    QA: qa-marketing
+    Tudo: mkt-strategist
+  triggered_by: dir-marketing  # NUNCA disparado direto pelo humano nem pelo kll-master
+
+tags:
+  - orchestrated
+  - phase-1-mvp
+  - pioneer-e2e               # Fase 4: pioneer pro primeiro teste end-to-end
+  - imagen-enabled            # Fase 5: pipeline gera imagens via Imagen 3 (Gemini API)
+
+brand:
+  color: '#E0A928'
+  icon: '📣'

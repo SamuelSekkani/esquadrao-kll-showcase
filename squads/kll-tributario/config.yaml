@@ -1,0 +1,117 @@
+squad:
+  id: kll-tributario
+  name: Squad Tributário
+  version: 1.0.0
+  owner: leonardo@kll
+  layer: L2
+  director: dir-tributario
+  qa_agent: qa-tributario
+  description: >
+    Squad tributário de execução estratégica. Área REGULADA + ALTA CRITICIDADE.
+    Todo output passa por sandbox de 30 dias antes de cliente real (Fase 03 do
+    roadmap). Disclaimer obrigatório + base legal sempre + advogado tributarista
+    OAB responsável.
+  regulated: true
+  high_criticality: true
+  sandbox_required_days: 30
+  regulation_authorities: [OAB, CFC/CRC]
+  disclaimer: |
+    Este output é uma análise tributária PRELIMINAR e ESTRATÉGICA produzida por
+    agente assistido por IA. NÃO substitui parecer de advogado(a) tributarista
+    com OAB ativa nem homologação do(a) contador(a) responsável (CRC ativo).
+    Toda recomendação passa por SANDBOX de 30 dias antes de aplicação em
+    cliente real. Citar lei + decreto + instrução normativa vigente, com data
+    de consulta. Riscos fiscais sempre explicitados.
+
+agents:
+  - id: trib-planning
+    file: agents/trib-planning.md
+    role: Planejamento tributário (escolha de regime, simulações)
+  - id: trib-elisao
+    file: agents/trib-elisao.md
+    role: Elisão fiscal e otimização lícita
+  - id: trib-recovery
+    file: agents/trib-recovery.md
+    role: Recuperação de créditos tributários (PIS/COFINS, ICMS-ST, INSS)
+  - id: trib-internacional
+    file: agents/trib-internacional.md
+    role: Estruturas internacionais — modelagem técnica preliminar
+  - id: trib-software-bridge
+    file: agents/trib-software-bridge.md
+    role: Ponte com software tributário do Gustavo (orquestração + tradução)
+
+dependencies:
+  upstream:
+    - layer: L0
+      agent: kll-master
+    - layer: L1
+      agent: dir-tributario
+  downstream:
+    - layer: L3
+      agent: qa-tributario
+    - layer: L5
+      agents: [comm-clickup, comm-drive, comm-telegram, comm-gmail]
+  context:
+    - layer: L4
+      agent: mem-context-loader
+
+stack:
+  llm: anthropic-claude-sonnet
+  orchestration: kll-master
+  state: clickup
+  storage: gdrive
+  rag: qdrant
+  observability: langfuse
+  external_software: gustavo-tax-software  # via @trib-software-bridge
+
+tasks:
+  - simular-regime-tributario
+  - mapear-creditos-recuperaveis
+  - estruturar-planejamento-anual
+  - integrar-software-gustavo
+
+templates:
+  - simulacao-regime
+  - mapa-creditos
+  - planejamento-tributario-anual
+
+checklists:
+  - qa-tributario
+
+orchestration_agents:
+  director:
+    id: dir-tributario
+    file: agents/dir-tributario.md
+    layer: L1
+  orchestrator:
+    id: squad-orchestrator
+    file: agents/squad-orchestrator.md
+    layer: L2-orchestrator
+  qa:
+    id: qa-tributario
+    file: agents/qa-tributario.md
+    layer: L3
+
+orchestration:
+  mode: routing
+  sequence:
+    - trib-planning
+    - trib-elisao
+    - trib-recovery
+    - trib-internacional
+    - trib-software-bridge
+  resume_map:
+    Briefing: __original_agent__
+    Pesquisa: __original_agent__
+    Execução: __original_agent__
+    QA: qa-tributario
+    Tudo: __original_agent__
+
+tags:
+  - orchestrated
+  - phase-1-mvp
+  - regulated
+  - sandbox
+
+brand:
+  icon: '🏦'

@@ -1,0 +1,261 @@
+[
+  {
+    "id": "fato-001",
+    "data": "2026-05-16",
+    "categoria": "arquitetura",
+    "titulo": "Refatoração n8n → @kll-master concluída",
+    "descricao": "Refatoração n8n→@kll-master concluída em 2026-05-16. n8n preservado APENAS no squad kll-rpa. 165 menções processadas: 100% das menções fora de kll-rpa foram removidas ou marcadas como ADR/historical record.",
+    "fontes": [
+      "Cerebelo/05-Operacao/Refatoracao-n8n-para-kll-master.md",
+      "Cerebelo/_Sistema/tarefas/concluidas/2026-05-16-fase1-limpeza-n8n.md",
+      "git tag pre-refactor-n8n-removal",
+      "branch refac/n8n-removal"
+    ],
+    "status": "ativo"
+  },
+  {
+    "id": "fato-002",
+    "data": "2026-05-16",
+    "categoria": "ferramenta",
+    "titulo": "Caches de UI do Obsidian gitignorados",
+    "descricao": "Caches de UI do Obsidian (.obsidian/workspace*.json) gitignorados em 2026-05-16 para evitar conflito de versionamento em uso multi-máquina.",
+    "fontes": [
+      ".gitignore",
+      "Cerebelo/.obsidian/"
+    ],
+    "status": "ativo"
+  },
+  {
+    "id": "fato-003",
+    "data": "2026-05-17",
+    "categoria": "operacao",
+    "titulo": "Status ClickUp do Esquadrão KLL: API preserva acentuação portuguesa",
+    "descricao": "Status ClickUp do Esquadrão KLL: API preserva acentuação portuguesa. Valores reais aceitos pela API: 'aguardando triagem', 'em execução', 'em qa', 'aguardando aprovação', 'aprovado', 'reprovado', 'arquivado'. Validado empiricamente em 2026-05-18 durante primeiro teste E2E (task 86ahhjak9 do Grupo KLL). Diferente do projeto Aios npm onde a normalização para minúsculo simples funcionou — provavelmente pela ausência de acentos nos statuses originais daquele projeto. Agentes DEVEM usar as strings com acento exatamente como esperado pela API.",
+    "fontes": [
+      "Cerebelo/_Sistema/clickup-schema.md",
+      "validação empírica MCP 2026-05-18 task 86ahhjak9",
+      "ver fato-008 (descoberta do bug)"
+    ],
+    "status": "ativo"
+  },
+  {
+    "id": "fato-004",
+    "data": "2026-05-17",
+    "categoria": "arquitetura",
+    "titulo": "Estrutura ClickUp Fase 2 criada via MCP",
+    "descricao": "Fase 2 estrutura ClickUp criada via MCP em 2026-05-17. 1 Space (Esquadrão KLL Operação) + 1 Folder (Squads) + 8 Lists (uma por squad, em português). Custom fields e statuses no nível superior (Space/Folder) — lists herdam. Custom fields aguardam criação manual via UI (MCP não expõe create_custom_field).",
+    "fontes": [
+      "Cerebelo/_Sistema/clickup-schema.md",
+      "docs/setup/clickup-custom-fields-manual-setup.md",
+      "Space ID 901313811148",
+      "Folder ID 901318254254"
+    ],
+    "status": "ativo"
+  },
+  {
+    "id": "fato-005",
+    "data": "2026-05-17",
+    "categoria": "arquitetura",
+    "titulo": "8 custom fields criados no Folder Squads — herdamento validado",
+    "descricao": "8 custom fields criados no Folder Squads em 2026-05-17. Herdamento Folder→Lists validado via MCP em 2026-05-18 (clickup_get_custom_fields no Folder 901318254254 e na list Marketing 901327244882 retornaram os mesmos 8 IDs). Fields: Cliente (399bc3e7), Tipo de Demanda (412f1a6e), SLA (39b90cb1), Prioridade (d88721e1, 4 opções), Agente Responsável (70585812), Output Path (cc167197), Notas de Revisão (3158fc0b), Etapa a Refazer (608a1dc2, 6 opções com default 'nenhuma'). Fase 2 fechada — pending_manual_creation: false em todos.",
+    "fontes": [
+      "Cerebelo/_Sistema/clickup-schema.md",
+      "mcp__clickup__clickup_get_custom_fields(folder_id=901318254254)",
+      "mcp__clickup__clickup_get_custom_fields(list_id=901327244882)"
+    ],
+    "status": "ativo"
+  },
+  {
+    "id": "fato-006",
+    "data": "2026-05-18",
+    "categoria": "arquitetura",
+    "titulo": "Fase 3 fechada — 4 templates base + 24 agentes orquestradores instanciados nos 8 squads",
+    "descricao": "Fase 3 entregue em 2026-05-18. Criados 4 templates em squads/_templates/ (director, orchestrator, qa, agent-l2). Instanciados 24 agentes novos (3 por squad × 8 squads): 8 directors (L1) + 8 squad-orchestrators (L2-orchestrator) + 8 QAs (L3). Disclaimer regulado obrigatório aplicado em juridico/contabil/tributario; aviso SANDBOX adicional em tributario. Parte C (refactor de L2 com template genérico) FOI SKIPPADA por decisão alinhada com humano: L2s dos 6 squads não-mkt/não-rpa já estão refinados (codenames, frameworks proprietários, disclaimers, integração Cerebelo) e aplicar template genérico em cima degradaria. Registry criado em Cerebelo/_Sistema/agents-registry.json com 60 agentes catalogados (24 generic + 36 refined). 8 config.yaml atualizados com orchestration_agents + orchestration.sequence + orchestration.resume_map + tags [orchestrated, phase-1-mvp].",
+    "fontes": [
+      "squads/_templates/",
+      "Cerebelo/_Sistema/agents-registry.json",
+      "Cerebelo/_Sistema/tarefas/ativas/2026-05-18-fase3-templates-instanciacao.md",
+      "8x squads/kll-*/config.yaml"
+    ],
+    "status": "ativo"
+  },
+  {
+    "id": "fato-007",
+    "data": "2026-05-18",
+    "categoria": "arquitetura",
+    "titulo": "Fase 4 completa — @kll-master (L0, Nexus) implementado + kll-marketing adaptado pro L0",
+    "descricao": "Fase 4 entregue. Criado @kll-master em .claude/agents/kll-master.md com codinome Nexus (Pax descartado para evitar colisão com @aiox-po). Comando único *route {task_id}. Lê task no ClickUp via MCP, mapeia list_id → squad pelas 8 list_ids reais (901327244882..901327244890), atualiza Agente Responsável + status (aguardando triagem→em execucao), comenta no ClickUp, despacha @dir-{area}. kll-marketing adaptado pra ser pioneer e2e: dir-marketing v1.1.0 com *receive-demand (classifica Tipo de Demanda → despacha squad-orchestrator OU devolve pro humano); squad-orchestrator v1.1.0 com sequência linear simplificada mkt-strategist → mkt-copy → mkt-analyst → qa-marketing (mkt-art-director/social/traffic/seo movidos pro 'bench', refined mas fora da default); config.yaml mkt atualizado (mode linear-pipeline, triggered_by: dir-marketing, tag pioneer-e2e). settings.local.json recebeu allow rules mcp__clickup__*, Write/Edit(Cerebelo/squads/docs/clientes/**), Bash(git/node/mkdir/New-Item *). Docs operacionais criados: Cerebelo/05-Operacao/Como-usar-Esquadrao-KLL.md (guia pro Leonardo com estado real dos 8 squads) + docs/setup/teste-end-to-end-fase4.md (passo-a-passo do primeiro e2e). Registry atualizado: 60→61 agentes (24→25 generic; adicionada layer L0 com 1 agente). Sistema PRONTO pra primeiro teste end-to-end com kll-marketing.",
+    "fontes": [
+      ".claude/agents/kll-master.md",
+      ".claude/settings.local.json",
+      "squads/kll-marketing/agents/dir-marketing.md",
+      "squads/kll-marketing/agents/squad-orchestrator.md",
+      "squads/kll-marketing/config.yaml",
+      "Cerebelo/05-Operacao/Como-usar-Esquadrao-KLL.md",
+      "docs/setup/teste-end-to-end-fase4.md",
+      "Cerebelo/_Sistema/agents-registry.json"
+    ],
+    "status": "ativo"
+  },
+  {
+    "id": "fato-008",
+    "data": "2026-05-18",
+    "categoria": "operacao",
+    "titulo": "Bug fato-003 detectado pelo @kll-master no primeiro E2E real",
+    "descricao": "Bug fato-003 detectado pelo @kll-master no primeiro teste E2E real. A normalização API minúsculo-sem-acento funciona no Aios npm mas NÃO no Esquadrão KLL. Correção: usar strings com acentuação como aparecem na UI (em minúsculas). Princípio: validação empírica > inferência por padrão.",
+    "fontes": [
+      "primeiro teste E2E task 86ahhjak9",
+      "fato-003 (corrigido)",
+      "[fase4] (6/6) commit de correção"
+    ],
+    "status": "ativo"
+  },
+  {
+    "id": "fato-009",
+    "data": "2026-05-19",
+    "categoria": "arquitetura",
+    "titulo": "Integração Imagen 3 ao squad kll-marketing concluída em 2026-05-19",
+    "descricao": "Fase 5 entregue na branch fase5/imagen-integration. Substituição de Midjourney/Firefly/Adobe por Google Imagen 3 (Gemini API REST) no MVP do squad kll-marketing — Google Cloud do humano já com billing ativo. Criados 2 tool specs em squads/kll-marketing/tools/: imagen-client.md (contrato REST: endpoint generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict, input/output schemas, idempotência via sha256 do prompt, tabela de erros HTTP 400/401/403/429/5xx, custos ~$0.04/imagem) e imagen-prompt-template.md (template universal Brand KLL com 6 blocos: style base FIXO, brand palette FIXO Navy+Turquesa+Off-White, composition guardrails FIXO, slide purpose VARIÁVEL via tabela canônica de função-de-slide, visual concept VARIÁVEL gerado pelo art-director com tradução EN do léxico KLL, negative/exclude FIXO; cap 480 tokens). Reescrito @mkt-art-director v1.0→v2.0 (213 inserções) como executor concreto da wave 3 do pipeline: headless, lê estrategia+copy+CLIENTE, gera 8-10 prompts, chama Imagen 3 via REST, salva PNGs em clientes/{cliente}/marketing/{periodo}/{c-id}/images/, emite slides-manifest.md como audit trail (custo, hash, cache hits), idempotência obrigatória, handoff pra @mkt-analyst. squad-orchestrator v1.1→v1.2: mkt-art-director promovido do bench pra sequence (wave 3 entre copy e analyst); resume_map ganha entrada Arte (option_id pendente UI); pré-requisito de GEMINI_API_KEY validado por dir-marketing v1.2 antes do dispatch (aborta pro humano se ausente). config.yaml mkt: nova sequência linear de 4 agentes + qa, tag imagen-enabled. qa-marketing: checklist legado expandido de 12 pra 17 itens (novos itens 13-17 cobrem paleta KLL, deformações IA, texto ilegível, alinhamento copy-imagem, aspect ratio); agente qa-marketing v1.0→v1.1 formaliza CONCERNS e adiciona Arte como Etapa a Refazer. Docs: Como-usar v1.1 com seção Imagen 3 + docs/setup/configurar-gemini-api.md (passo a passo 8 passos humano: GCP project, billing, API enable, key via AI Studio, .env, smoke test ~$0.04, criação manual da option Arte). Aspect ratio 4:5 NÃO é suportado nativo por Imagen 3 — decisão MVP: gerar 1:1 e recortar externamente. Pipeline NÃO testado ainda (Parte G do escopo) — apenas infraestrutura.",
+    "fontes": [
+      "branch fase5/imagen-integration",
+      "Cerebelo/_Sistema/tarefas/ativas/2026-05-19-fase5-imagen-integration.md",
+      "squads/kll-marketing/tools/imagen-client.md",
+      "squads/kll-marketing/tools/imagen-prompt-template.md",
+      "squads/kll-marketing/agents/mkt-art-director.md (v2.0.0)",
+      "squads/kll-marketing/agents/squad-orchestrator.md (v1.2.0)",
+      "squads/kll-marketing/agents/dir-marketing.md (v1.2.0)",
+      "squads/kll-marketing/agents/qa-marketing.md (v1.1.0)",
+      "squads/kll-marketing/checklists/qa-marketing.md (12→17 itens)",
+      "squads/kll-marketing/config.yaml",
+      "Cerebelo/05-Operacao/Como-usar-Esquadrao-KLL.md (v1.1.0)",
+      "docs/setup/configurar-gemini-api.md",
+      ".env.example (GEMINI_API_KEY)"
+    ],
+    "status": "ativo"
+  },
+  {
+    "id": "fato-010",
+    "data": "2026-05-19",
+    "categoria": "ferramenta",
+    "titulo": "Imagen 3 descontinuado pelo Google em maio/2026 — migração obrigatória pra Imagen 4",
+    "descricao": "Imagen 3 (imagen-3.0-generate-002) foi descontinuado pelo Google em maio/2026. Substituído por imagen-4.0-generate-001 com mudanças críticas no contrato REST: (1) auth via header x-goog-api-key, não mais query string ?key=; (2) safetyFilterLevel removido do body (não é mais aceito — safety é server-side agora); (3) modelo path muda no endpoint. Smoke test validado empiricamente pelo Leonardo (dev) em 2026-05-19 — chamada com Imagen 3 retornava erro, com Imagen 4 + header auth + sem safetyFilterLevel funcionou. Atualização aplicada em: squads/kll-marketing/tools/imagen-client.md (v1.0→v1.1), squads/kll-marketing/tools/imagen-prompt-template.md (v1.0→v2.0 — ganhou brand dinâmica como bônus), squads/kll-marketing/agents/mkt-art-director.md (v2.0→v2.1), docs/setup/configurar-gemini-api.md (v1.0→v1.1). Princípio reforçado: validação empírica > inferência por padrão (vide fato-008).",
+    "fontes": [
+      "smoke test Leonardo 2026-05-19",
+      "branch fase5/imagen-integration",
+      "squads/kll-marketing/tools/imagen-client.md (v1.1.0)",
+      "squads/kll-marketing/tools/imagen-prompt-template.md (v2.0.0)",
+      "squads/kll-marketing/agents/mkt-art-director.md (v2.1.0)",
+      "docs/setup/configurar-gemini-api.md (v1.1.0)"
+    ],
+    "status": "ativo"
+  },
+  {
+    "id": "fato-011",
+    "data": "2026-05-19",
+    "categoria": "ferramenta",
+    "titulo": "Imagen 4 renderiza hex codes literalmente como texto quando aparecem fora do contexto isolado de paleta",
+    "descricao": "Imagen 4 (imagen-4.0-generate-001) renderiza hex codes literalmente como texto quando aparecem no prompt fora do contexto isolado de paleta. Descoberta durante E2E ESG/M.Fer (task 86ahkb5jc) — slides 02, 06 e 09 saíram com '#0E1714', '#1E3A31', 'Verde-Noite #1E3A31' literalmente gravados nas imagens (slide 09 é CTA institucional do escritório de advocacia — impublicável). Causa-raiz: template imagen-prompt-template v2.1 fundia paleta + composição + visual concept num bloco único concatenado por vírgula; Imagen 4 lê o prompt como sequência única e não distingue declaração de paleta vs instrução de renderização. Solução: refatoração do template para v3.0 com 4 BLOCOS RIGOROSAMENTE ISOLADOS (separados por quebra de parágrafo, não vírgula): Block 1 Palette Tokens (ÚNICO lugar com hex), Block 2 Composition (sem hex, sem nome de cor), Block 3 Visual Concept (apenas sujeito + mood, zero cor), Block 4 Global EXCLUDE. CRITICAL_PROMPT_CONSTRUCTION_RULES adicionado em mkt-art-director v3.0 + VALIDATION_PRE_SUBMIT obrigatório por slide. Princípio reforçado: estrutura de prompt > especificidade de prompt (Imagen 4 obedece estrutura sintática, não semântica).",
+    "fontes": [
+      "task ClickUp 86ahkb5jc — qa-report.md item 15 REPROVADO",
+      "clientes/mfer/marketing/2026-05/c01-esg-agronegocio/images/slide-02.png",
+      "clientes/mfer/marketing/2026-05/c01-esg-agronegocio/images/slide-06.png",
+      "clientes/mfer/marketing/2026-05/c01-esg-agronegocio/images/slide-09.png",
+      "squads/kll-marketing/tools/imagen-prompt-template.md (v3.0.0)",
+      "squads/kll-marketing/agents/mkt-art-director.md (v3.0.0)"
+    ],
+    "status": "ativo"
+  },
+  {
+    "id": "fato-012",
+    "data": "2026-05-19",
+    "categoria": "ferramenta",
+    "titulo": "Léxico arquitetural (diagrammatic/schematic/infographic) puxa Imagen 4 para estética infográfica pastel",
+    "descricao": "Léxico 'diagrammatic', 'schematic', 'infographic', 'chart', 'structured geometric', 'abstract geometric representation' no bloco de Composition puxa Imagen 4 para estética infográfica corporativa pastel (estilo Canva/PowerPoint), saindo completamente da paleta declarada. Descoberta durante E2E ESG/M.Fer (task 86ahkb5jc) — slides 04 (CAR cartografia), 05 (Código Florestal) e 06 (mercado de carbono) saíram em amarelo-mostarda + verde-claro vibrante + rosa-pastel + lilás + azul-claro, apesar da paleta declarada ser verde-noite #1E3A31 + papel envelhecido #F2EEE4 + ink #0E1714. Causa-raiz: composition block do template v2.1 instruía 'structured diagrammatic feel, abstract geometric representation of the framework' nos slides de função 'framework / método / plano' — esse léxico mapeia diretamente para datasets de treinamento de visualização de dados corporativa, que predominantemente usam pastéis. Solução: template v3.0 introduz WHITELIST RESTRITA de composition descriptors (editorial magazine layout / archival cartouche / institutional seal composition / centered emblematic mark / restrained editorial print / official document plate — só esses) + WHITELIST RESTRITA de estetica descriptors (letterpress engraving / archival lithography / vintage editorial print / restrained institutional) + EXCLUDE explícito de 'pastel tones', 'mustard yellow', 'sky blue', 'light pink', 'mint', 'lilac', 'diagrammatic/schematic/infographic/chart style aesthetic'. Princípio reforçado: vocabulário do prompt determina dataset de referência do modelo — escolha do léxico é decisão arquitetural, não estilística.",
+    "fontes": [
+      "task ClickUp 86ahkb5jc — qa-report.md item 13 REPROVADO",
+      "clientes/mfer/marketing/2026-05/c01-esg-agronegocio/images/slide-04.png",
+      "clientes/mfer/marketing/2026-05/c01-esg-agronegocio/images/slide-06.png",
+      "squads/kll-marketing/tools/imagen-prompt-template.md (v3.0.0) — whitelist composition + estetica",
+      "squads/kll-marketing/agents/mkt-art-director.md (v3.0.0) — léxico proibido em CRITICAL_PROMPT_CONSTRUCTION_RULES item 5"
+    ],
+    "status": "ativo"
+  },
+  {
+    "id": "fato-013",
+    "data": "2026-05-19",
+    "categoria": "ferramenta",
+    "titulo": "Imagen 4 API NÃO suporta aspectRatio '4:5' — só aceita 1:1, 9:16, 16:9, 4:3, 3:4",
+    "descricao": "Imagen 4 API (imagen-4.0-generate-001) NÃO suporta aspectRatio '4:5'. Valores aceitos pela API: '1:1', '9:16', '16:9', '4:3', '3:4'. Descoberta empírica no smoke test do template v3.0 (2026-05-19) — API retornou HTTP 400 com mensagem literal: 'aspectRatio 4:5 is not supported. Supported values are 1:1, 9:16, 16:9, 4:3, 3:4.'. Para Instagram carrossel (formato ideal 1080×1350), substituto correto é '3:4' (output 1080×1440); crop manual final de 90px (1440 → 1350) é praticamente zero, vs. crop de 270px que seria necessário com '1:1'. Commits b1a7625, 17830d6 e de143f8 (commits 1-3/4 da Pré-Fase 6) continham info factualmente errada por terem versionado solução sem smoke test prévio — corrigido em amendment commits 5-8/4 com smoke test PRÉVIO. Reforça fato-008 (princípio AIOX: validação empírica > inferência) e expõe anti-pattern: versionar arquitetura sem smoke test prévio.",
+    "fontes": [
+      "smoke test 2026-05-19: powershell.exe -File _smoke-test-v3.ps1 (1ª execução com aspectRatio=4:5)",
+      "Resposta API: HTTP 400 INVALID_ARGUMENT 'aspectRatio 4:5 is not supported. Supported values are 1:1, 9:16, 16:9, 4:3, 3:4'",
+      "squads/kll-marketing/tools/imagen-client.md (v1.1.0) — já documentava limitação anterior (linha 76)",
+      "fatos.json fato-009 — já registrava 'Aspect ratio 4:5 NÃO é suportado nativo por Imagen 4' (sobrescrito pelo Prompt 1/5 da Pré-Fase 6)",
+      "squads/kll-marketing/tools/imagen-prompt-template.md (v3.1.0) — corrigido para 3:4"
+    ],
+    "status": "ativo"
+  },
+  {
+    "id": "fato-014",
+    "data": "2026-05-19",
+    "categoria": "ferramenta",
+    "titulo": "Imagen 4 renderiza hex codes como texto MESMO quando confinados a Block 1 isolado",
+    "descricao": "Imagen 4 (imagen-4.0-generate-001) renderiza hex codes como texto na imagem MESMO quando confinados a Block 1 isolado + EXCLUDE explícito de 'hexadecimal codes rendered as text'. Smoke test 2026-05-19 do template v3.0 (smoke-test-mfer-v3.png, custo $0.04) com prompt único 'archival cartouche / institutional seal' confirmou empíricamente: o selo gerado mostrou '#9E7F3E' e fragmentos '#OE5F0E1714'/'#OE1714' renderizados como texto visível no centro do selo e canto superior esquerdo, apesar da arquitetura de 4 blocos isolados do template v3.0. CONCLUSÃO ARQUITETURAL: a presença de hex em qualquer parte do prompt — mesmo declarativa, mesmo isolada em bloco próprio, mesmo com EXCLUDE explícito — basta pra Imagen renderizar como texto. SOLUÇÃO RADICAL (template v3.1): REMOVER hex codes inteiramente do prompt. Hex permanece em CLIENTE.md como brand reference humana. O @mkt-art-director faz TRADUÇÃO hex → semantic descriptor em runtime (mapa canônico no template v3.1, ex: '#0E1714' → 'deep ink, dark green-black, near-black with cool undertone'). VALIDATION_PRE_SUBMIT em mkt-art-director v3.1 ganha 2 checks novos: grep '#' no prompt retorna zero, grep '[0-9A-Fa-f]{6}' em fronteira de palavra retorna zero. Smoke test v3.1 (smoke-test-mfer-v31.png, custo $0.04) confirmou empíricamente: 5/5 critérios passaram, zero hex na imagem. Princípio: hex é dado brand humano (CLIENTE.md), NÃO é input de modelo generativo.",
+    "fontes": [
+      "smoke test 2026-05-19: smoke-test-mfer-v3.png (v3.0 com hex em Block 1) — falhou em renderizar hex como texto",
+      "smoke test 2026-05-19: smoke-test-mfer-v31.png (v3.1 zero-hex) — passou 5/5",
+      "squads/kll-marketing/tools/imagen-prompt-template.md (v3.1.0) — Block 1 vira semantic-only + mapa canônico hex→descriptor",
+      "squads/kll-marketing/agents/mkt-art-director.md (v3.1.0) — CRITICAL_RULE_ZERO_HEX + VALIDATION_PRE_SUBMIT atualizado",
+      "squads/kll-marketing/tools/generate-images.ps1 (v1.1.0) — ABORT-if-hex guard"
+    ],
+    "status": "ativo"
+  },
+  {
+    "id": "fato-016",
+    "data": "2026-05-19",
+    "categoria": "arquitetura",
+    "titulo": "Fase 6 implementada — polling daemon Python na VPS Hostinger",
+    "descricao": "Fase 6 entregue na branch fase6/polling-and-email. Daemon Python 3.11 (tools/polling/) com loop a cada 300s (5min) varrendo as 8 lists do Folder Squads 901318254254 via ClickUp REST API (não MCP — MCP é exclusivo do Claude in-process). Componentes: config.py (SQUAD_LISTS com squad+regulated+maturity por list, custom field IDs reais fato-005, STATUS_* preservando acentuação fato-008); state.py (mutex portalocker multiplataforma + TTL_RUNNING_SECONDS 2× SQUAD_TIMEOUT anti-deadlock + TTL_DONE_SECONDS 1h debounce + retry quota max 1 com TTL_FAILED_RETRY 30min + idempotência emails_sent); clickup_client.py (REST com backoff exponencial em 429); dispatcher.py (subprocess claude -p em sequência 3-step: @kll-master *route → @dir-{area} *receive-demand → @squad-orchestrator *run-squad, timeout SQUAD_TIMEOUT_SECONDS=1800s por step, logs em Cerebelo/04-Logs-Agentes/{YYYY-MM-DD}/{task_id}-{step}.log); run.py (daemon principal com whitelist creator 48h dev.grupokll@gmail.com, rate limit global 20/h + per-cliente 5/h princípio P9, killswitch arquivo tools/polling/paused com conteúdo não-vazio, skip de squads BLOCKED_*, graceful shutdown SIGINT/SIGTERM); heartbeat.py (update_heartbeat por loop + check_silence_and_alert >24h com idempotência). Squad maturity tags em SQUAD_LISTS: VALIDADO_E2E (kll-marketing), NAO_VALIDADO (kll-diagnostico, kll-juridico, kll-contabil, kll-tributario, kll-ia), BLOCKED_LGPD (kll-gestao), BLOCKED_N8N (kll-rpa). Squads BLOCKED não são processados — decisão consciente baseada em audit-squads-2026-05-21.md. Sem allowlist por squad (decisão humana — fica controlada por skip de BLOCKED + whitelist creator 48h + rate limit). Deploy em VPS Hostinger via systemd service — guia completo em docs/setup/configurar-polling-vps.md. Princípio reforçado fato-008: smoke test antes de deploy (humano valida primeiro polling cycle antes de merge).",
+    "fontes": [
+      "branch fase6/polling-and-email",
+      "Cerebelo/_Sistema/tarefas/ativas/2026-05-19-fase6-polling-and-email.md",
+      "tools/polling/* (10 arquivos)",
+      "docs/setup/configurar-polling-vps.md",
+      "audit-squads-2026-05-21.md (decisão de BLOCKED_LGPD em kll-gestao, BLOCKED_N8N em kll-rpa)"
+    ],
+    "status": "ativo"
+  },
+  {
+    "id": "fato-017",
+    "data": "2026-05-19",
+    "categoria": "arquitetura",
+    "titulo": "Fase 7 implementada — @comm-gmail (Hermes, L5 Comunicação) + SMTP Gmail",
+    "descricao": "Fase 7 entregue na mesma branch fase6/polling-and-email. Primeiro agente da camada L5 (Comunicação) do Esquadrão KLL — @comm-gmail, codename Hermes (escolhido por consistência mitológica com Nexus/Olho/Letra). Stack: smtplib + Gmail App Password (2FA obrigatório no destinatário), STARTTLS em smtp.gmail.com:587, sem dependências extras além do stdlib. 3 templates HTML em tools/polling/templates/ usando .replace('{{var}}', val) — sem Jinja2 (overkill pra 3 templates fixos). 3 triggers: send_aguardando_aprovacao (sucesso de dispatch — subject '[Esquadrão KLL] {cliente} — {squad} — revisar' com cards de maturity e regulated warning), send_error_email (falha de dispatch — card vermelho com detalhes + caminho dos logs), send_silence_alert (heartbeat >24h sem atividade — alerta único por janela com reset automático no próximo processed_count > 0). PRINCÍPIO INVIOLÁVEL fato-015-candidato: email SEMPRE diz 'REVISAR', NUNCA 'APROVADO'. Variance inerente do modelo (~20-25% empíricos no smoke test M.Fer) torna gate humano parte do design, não fricção. Squad maturity tag em todo email (VALIDADO_E2E / NAO_VALIDADO / BLOCKED_*) educa humano sobre o que esperar. Squads regulados (jurídico, contábil, tributário) ganham warning extra com referência a P5 (OAB/CRC). Guardrails: nunca PII (CPF/CNPJ no email), nunca outro destinatário sem PR, nunca imagem inline (output path em disco). Idempotência via state.was_email_sent / mark_email_sent — não re-envia mesmo evento. Sem allowlist por squad — todos os 8 podem disparar (daemon decide quando). Registry agentes 61 → 62 (+@comm-gmail). Próxima sessão: humano roda primeiro cycle na VPS validando email chega.",
+    "fontes": [
+      "branch fase6/polling-and-email",
+      ".claude/agents/comm-gmail.md (Hermes v1.0.0)",
+      "tools/polling/email_sender.py",
+      "tools/polling/templates/email-aguardando-aprovacao.html",
+      "tools/polling/templates/email-erro.html",
+      "tools/polling/templates/email-heartbeat-silencio.html",
+      "Cerebelo/_Sistema/agents-registry.json (v1.2 → v1.3, +1 agente L5)"
+    ],
+    "status": "ativo"
+  },
+  {
+    "id": "fato-015-candidato",
+    "data": "2026-05-21",
+    "categoria": "ferramenta",
+    "titulo": "Imagen 4 pode renderizar a estrutura formal do prompt e descritores semânticos como texto — CANDIDATO, sample insuficiente",
+    "descricao": "Imagen 4 (imagen-4.0-generate-001) pode renderizar a estrutura formal do prompt (headers tipo '[BLOCK 1: COLOR TOKENS]', campos rotulados 'Background:', 'Foreground accent:', 'Paper base:') como conteúdo gráfico na imagem. Descoberta no slide 1 da wave 3 RE-DO do ESG/M.Fer (template v3.1) — a imagem gerada mostrou 'color_palette', 'background', 'foreground_accent_verde-noite', 'warm_base_beige', 'gold_leaf', 'secondary', 'never_use_colors', 'composition_and_visual_language', 'global_exclude_list' como texto visível, todos eles campos/headers do prompt v3.1. Adicionalmente, descritores semânticos substitutos de hex ('verde-noite') também podem vazar como texto na imagem (slide 9 mostrou 'VERDE NOIN' renderizado no anel do selo institucional). STATUS: CANDIDATO — sample de 9 slides com 2 ocorrências (1 catastrófica em slide 1, 1 parcial em slide 9) é INSUFICIENTE pra consolidar como fato versionado. Recomenda 3-5 reproduções com variações de template (sem headers `[BLOCK X:]`, sem campos rotulados, prose pura separada por linhas em branco) antes de promover de candidato a ativo. HIPÓTESE ARQUITETURAL: text-leak no Imagen 4 não é controlado apenas por EXCLUDE list — qualquer 'texto-like' no prompt (estrutura formal, descritores semânticos, palavras-chave que mapeiam a artefatos textuais nos datasets de treinamento) é vetor potencial. Implicação operacional: pipeline 100% autônomo não é viável pra brand sóbria com EXCLUDE estrito — variance inerente do modelo gera ~20-25% de imagens com text-leak ou desvio menor mesmo no template mais blindado. Squad é produtividade assistida, NÃO publicação autônoma. Status 'aguardando aprovação' DEVE ser gate humano obrigatório.",
+    "fontes": [
+      "task ClickUp 86ahkb5jc — slides-manifest.md v3.1 RE-DO (Wave 3)",
+      "clientes/mfer/marketing/2026-05/c01-esg-agronegocio/images/slide-01.png — prompt metadata renderizado como texto + landscape genérico",
+      "clientes/mfer/marketing/2026-05/c01-esg-agronegocio/images/slide-09.png — 'VERDE NOIN' renderizado no anel do selo",
+      "Cerebelo/_Sistema/Aprendizados.md — entrada 2026-05-19 documentando limite empírico"
+    ],
+    "status": "candidato",
+    "promover_se": "3+ reproduções com diferentes templates confirmarem padrão",
+    "decisao_operacional_imediata": "Aceitar variance ~20-25% como floor. Gate humano obrigatório no 'aguardando aprovação'. Squad como produtividade assistida, não publicação autônoma."
+  }
+]

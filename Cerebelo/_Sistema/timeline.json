@@ -1,0 +1,219 @@
+[
+  {
+    "data": "2026-05-16",
+    "tipo": "criacao",
+    "titulo": "Repositório git inicializado",
+    "descricao": "git init executado na raiz do projeto Esquadrão KLL. Primeiro commit captura estado completo pré-refatoração. Tag pre-refactor-n8n-removal criada como ponto de rollback.",
+    "arquivos_afetados": [".git/"],
+    "agente": "@humano",
+    "commit_ref": "05ac6e1"
+  },
+  {
+    "data": "2026-05-16",
+    "tipo": "refatoracao",
+    "titulo": "Fase 1 concluída — n8n removido da orquestração interna",
+    "descricao": "74 arquivos modificados em 5 commits atômicos. Grupo B (4 menções) mantido como memória organizacional intencional (ADR + historical records). Grupo C (state acidental) limpo. Squad kll-rpa preservado integralmente.",
+    "arquivos_afetados": [
+      "squads/!(kll-rpa)/**",
+      "Cerebelo/**",
+      ".aiox-core/**",
+      ".env",
+      ".env.example",
+      ".claude/**"
+    ],
+    "agente": "@humano + sessão IA",
+    "commit_ref": "[refac-n8n] (5/5) — merge feb0b7a"
+  },
+  {
+    "data": "2026-05-17",
+    "tipo": "refatoracao",
+    "titulo": "Fase 2 — Estrutura ClickUp criada para Esquadrão KLL Operação",
+    "descricao": "Space (901313811148), Folder Squads (901318254254) e 8 Lists criados via MCP ClickUp. List padrão 'List' renomeada para _arquivo-list-padrao-clickup. 7 statuses criados na UI pelo humano (validação visual). 8 custom fields aguardam criação manual UI (MCP não tem endpoint de criação). Guia em docs/setup/clickup-custom-fields-manual-setup.md. Schema em Cerebelo/_Sistema/clickup-schema.md.",
+    "arquivos_afetados": [
+      "Cerebelo/_Sistema/clickup-schema.md",
+      "Cerebelo/_Sistema/fatos.json",
+      "Cerebelo/_Sistema/timeline.json",
+      "docs/setup/clickup-custom-fields-manual-setup.md",
+      "ClickUp Space 901313811148",
+      "ClickUp Folder 901318254254",
+      "ClickUp Lists 901327244882..901327244890"
+    ],
+    "agente": "@humano + IA",
+    "commit_ref": "[refac-n8n] (5/5)"
+  },
+  {
+    "data": "2026-05-18",
+    "tipo": "validacao",
+    "titulo": "Fase 2 fechada — 8 custom fields validados via MCP, herdamento confirmado",
+    "descricao": "Validação MCP dos 8 custom fields criados manualmente no Folder Squads (901318254254): todos presentes com nomes, tipos e opções esperados. Herdamento Folder → Lists confirmado pela query em Marketing (901327244882) que retornou os mesmos 8 IDs. Schema clickup-schema.md atualizado: todos os '(pendente)' substituídos por IDs reais; pending_manual_creation: true→false em todos os 8 fields; option_ids e cores capturados para dropdowns Prioridade (4 opções) e Etapa a Refazer (6 opções, default 'nenhuma'). fato-005 registrado. Fase 2 oficialmente fechada.",
+    "arquivos_afetados": [
+      "Cerebelo/_Sistema/clickup-schema.md",
+      "Cerebelo/_Sistema/fatos.json",
+      "Cerebelo/_Sistema/timeline.json"
+    ],
+    "agente": "@humano + IA",
+    "commit_ref": "(pendente)"
+  },
+  {
+    "data": "2026-05-18",
+    "tipo": "arquitetura",
+    "titulo": "Fase 3 fechada — Templates base + L1/L2-orchestrator/L3 instanciados nos 8 squads",
+    "descricao": "Fase 3 entregue. Criados 4 templates reutilizáveis em squads/_templates/ (director, orchestrator, qa, agent-l2). Instanciados 24 agentes orquestradores (3 por squad × 8 squads) com status: generic — estrutura funcional, sem refinamento de persona. Disclaimer obrigatório aplicado em juridico/contabil/tributario; aviso SANDBOX adicional em tributario. Parte C (refactor de L2 com template genérico) skippada por consenso com humano: L2s existentes nos 6 squads não-mkt/não-rpa já estavam refinados e aplicar template genérico degradaria. 8 config.yaml atualizados com seções orchestration_agents, orchestration (sequence + resume_map por squad), e tags [orchestrated, phase-1-mvp]. Tags adicionais: 'regulated' em jur/cont/trib; 'sandbox' em trib. Registry novo em Cerebelo/_Sistema/agents-registry.json (60 agentes catalogados: 24 generic novos + 36 refined preservados). fato-006 registrado.",
+    "arquivos_afetados": [
+      "squads/_templates/director-template.md",
+      "squads/_templates/orchestrator-template.md",
+      "squads/_templates/qa-template.md",
+      "squads/_templates/agent-l2-template.md",
+      "squads/kll-{marketing,diagnostico,gestao,juridico,contabil,tributario,ia,rpa}/agents/dir-*.md",
+      "squads/kll-{marketing,diagnostico,gestao,juridico,contabil,tributario,ia,rpa}/agents/squad-orchestrator.md",
+      "squads/kll-{marketing,diagnostico,gestao,juridico,contabil,tributario,ia,rpa}/agents/qa-*.md",
+      "squads/kll-{marketing,diagnostico,gestao,juridico,contabil,tributario,ia,rpa}/config.yaml",
+      "Cerebelo/_Sistema/agents-registry.json",
+      "Cerebelo/_Sistema/fatos.json",
+      "Cerebelo/_Sistema/timeline.json",
+      "Cerebelo/_Sistema/tarefas/ativas/2026-05-18-fase3-templates-instanciacao.md"
+    ],
+    "agente": "@humano + IA",
+    "commit_ref": "1dcbaec..60ba9b6 (5 commits [fase3])"
+  },
+  {
+    "data": "2026-05-18",
+    "tipo": "arquitetura",
+    "titulo": "Fase 4 fechada — @kll-master (Nexus, L0) + kll-marketing adaptado pro L0 + docs operacionais",
+    "descricao": "Fase 4 entregue na branch fase4/kll-master-e2e. Criado .claude/agents/kll-master.md (codinome Nexus pra evitar colisão com @aiox-po Pax; comando único *route {task_id}; lê via MCP, mapeia 8 list_ids reais → squad, atualiza Agente Responsável + status, comenta, despacha @dir-{area}). Adaptados dir-marketing v1.1.0 (comando primário *receive-demand; classifica Tipo de Demanda) e squad-orchestrator v1.1.0 (sequência linear simplificada mkt-strategist→mkt-copy→mkt-analyst→qa-marketing pro pioneer e2e; demais refined mkt foram pro bench). config.yaml mkt atualizado (mode linear-pipeline, tag pioneer-e2e). settings.local.json com allow rules mcp__clickup__*, Write/Edit Cerebelo/squads/docs/clientes/**, Bash git/node/mkdir/New-Item. Docs: Como-usar-Esquadrao-KLL.md (guia operacional pro Leonardo com estado REAL dos 8 squads) + teste-end-to-end-fase4.md (passo-a-passo do primeiro e2e). Registry: 60→61 agentes (+1 L0; 24→25 generic). fato-007 registrado. Branch ainda NÃO mergeada na main — aguarda primeiro e2e real.",
+    "arquivos_afetados": [
+      ".claude/agents/kll-master.md",
+      ".claude/settings.local.json",
+      "squads/kll-marketing/agents/dir-marketing.md",
+      "squads/kll-marketing/agents/squad-orchestrator.md",
+      "squads/kll-marketing/config.yaml",
+      "Cerebelo/05-Operacao/Como-usar-Esquadrao-KLL.md",
+      "docs/setup/teste-end-to-end-fase4.md",
+      "Cerebelo/_Sistema/agents-registry.json",
+      "Cerebelo/_Sistema/fatos.json",
+      "Cerebelo/_Sistema/timeline.json",
+      "Cerebelo/_Sistema/tarefas/ativas/2026-05-18-fase4-kll-master-e2e.md"
+    ],
+    "agente": "@humano + IA",
+    "commit_ref": "(pendente)",
+    "branch": "fase4/kll-master-e2e"
+  },
+  {
+    "data": "2026-05-19",
+    "tipo": "arquitetura",
+    "titulo": "Fase 5 — Integração Imagen 3 (Gemini API) ao squad kll-marketing",
+    "descricao": "Fase 5 entregue na branch fase5/imagen-integration. Substituição estratégica de Midjourney/Firefly/Adobe por Google Imagen 3 via Gemini API (REST) no MVP — decisão tomada na sessão anterior (2026-05-18) com base em billing já ativo no Google Cloud do humano. Foco: imagens estáticas dos 32 carrosséis da campanha institucional Grupo KLL — 60 dias (não mexer em vídeo/Reels). Implementado em 6 commits [fase5] (1/6 a 6/6): (1) infraestrutura — GEMINI_API_KEY em .env.example + 2 tool specs em squads/kll-marketing/tools/ (imagen-client.md REST contract + imagen-prompt-template.md template universal Brand KLL 6 blocos); (2) @mkt-art-director v1→v2 reescrito como executor concreto da wave 3 (lê copy+CLIENTE, 8-10 prompts, chama Imagen, salva PNGs, manifest com cache via sha256); (3) squad-orchestrator v1.1→v1.2 promove art-director pro pipeline (estrategist→copy→art-director→analyst→qa), config.yaml atualizado, dir-marketing v1.2 valida API key antes do dispatch; (4) qa-marketing v1.1 expande checklist legado de 12 pra 17 itens (validação visual: paleta KLL, anatomia, texto ilegível, alinhamento, aspect ratio); (5) docs — Como-usar v1.1 com seção Imagen 3 + docs/setup/configurar-gemini-api.md (8 passos pro humano habilitar GCP, billing, API, key, .env, smoke test, option_id Arte no ClickUp); (6) registries — fato-009 + este evento timeline. Custo estimado: ~$0.04/imagem standard ou ~$0.02/imagem fast — campanha completa $6.40-$12.80. Aspect ratio 4:5 não nativo: MVP usa 1:1 e recorte humano externo. Pipeline ainda NÃO testado (Parte G do escopo — só infraestrutura nesta sessão). Branch NÃO mergeada na main — aguarda smoke test do humano via guia de setup.",
+    "arquivos_afetados": [
+      ".env.example",
+      "squads/kll-marketing/tools/imagen-client.md",
+      "squads/kll-marketing/tools/imagen-prompt-template.md",
+      "squads/kll-marketing/agents/mkt-art-director.md",
+      "squads/kll-marketing/agents/squad-orchestrator.md",
+      "squads/kll-marketing/agents/dir-marketing.md",
+      "squads/kll-marketing/agents/qa-marketing.md",
+      "squads/kll-marketing/checklists/qa-marketing.md",
+      "squads/kll-marketing/config.yaml",
+      "Cerebelo/05-Operacao/Como-usar-Esquadrao-KLL.md",
+      "docs/setup/configurar-gemini-api.md",
+      "Cerebelo/_Sistema/tarefas/ativas/2026-05-19-fase5-imagen-integration.md",
+      "Cerebelo/_Sistema/fatos.json",
+      "Cerebelo/_Sistema/timeline.json",
+      "Cerebelo/_Sistema/agents-registry.json"
+    ],
+    "agente": "@humano + IA",
+    "commit_ref": "f555dcb..pending",
+    "branch": "fase5/imagen-integration"
+  },
+  {
+    "data": "2026-05-19",
+    "tipo": "refatoracao",
+    "titulo": "Pré-Fase 6 — Correção arquitetural do mkt-art-director (template v3.0 + 4 blocos isolados)",
+    "descricao": "Refatoração arquitetural do mkt-art-director e do imagen-prompt-template após o primeiro E2E real (task 86ahkb5jc ESG/M.Fer) ter reprovado no QA visual com 2 causas-raiz estruturais. fato-011 (Imagen 4 renderizou hex codes como texto literal em 6/9 slides incluindo o CTA institucional do escritório de advocacia) + fato-012 (léxico 'diagrammatic'/'schematic' no composition block puxou estética infográfica pastel em 3 slides apesar da paleta verde-noite declarada). Mudanças: (1) imagen-prompt-template v2.0 → v3.0 com 4 blocos rigorosamente isolados (Palette Tokens / Composition & Visual Language / Visual Concept / Global EXCLUDE) — hex codes APENAS no Block 1; (2) mkt-art-director v2.1 → v3.0 com CRITICAL_PROMPT_CONSTRUCTION_RULES (7 regras invioláveis) + VALIDATION_PRE_SUBMIT (8 checks por slide); (3) whitelist restrita de descritores para composition (editorial magazine / archival cartouche / institutional seal / etc) e estetica (letterpress engraving / archival lithography / vintage editorial / restrained institutional); (4) aspect ratio default mudou de 1:1 (com crop manual posterior) para 4:5 (carrossel IG nativo); (5) EXCLUDE global expandido com pastel/diagrammatic/text-as-image/color-names-as-labels; (6) generate-images.ps1 promovido a script canônico em squads/kll-marketing/tools/ aceitando aspectRatio por slide com default 4:5. Pipeline NÃO re-rodado em ESG ainda — esta refatoração prepara terreno pra @humano autorizar *redo-wave task_id=86ahkb5jc. Princípio operacional: corrigir pipeline ANTES de automatizar (Fase 6 polling foi adiada por decisão consciente — automatizar pipeline broken escala brokenness).",
+    "arquivos_afetados": [
+      "squads/kll-marketing/tools/imagen-prompt-template.md (v2.0.0 → v3.0.0)",
+      "squads/kll-marketing/agents/mkt-art-director.md (v2.1.0 → v3.0.0)",
+      "squads/kll-marketing/tools/generate-images.ps1 (novo — canônico v1.0.0)",
+      "Cerebelo/_Sistema/fatos.json (fato-011 + fato-012)",
+      "Cerebelo/_Sistema/timeline.json (este evento)",
+      "Cerebelo/_Sistema/tarefas/ativas/2026-05-19-pre-fase6-art-director-v3.md"
+    ],
+    "agente": "@humano + IA",
+    "commit_ref": "[pre-fase6] (1-4/4)",
+    "branch": "fase5/imagen-integration",
+    "task_clickup_origem": "86ahkb5jc (ESG no Agronegócio — M.Fer)"
+  },
+  {
+    "data": "2026-05-19",
+    "tipo": "refatoracao",
+    "titulo": "Pré-Fase 6 amendment — Zero-Hex Prompt v3.1 + correção factual de aspect ratio (smoke test PRÉVIO honra fato-008)",
+    "descricao": "Smoke test empírico do template v3.0 (smoke-test-mfer-v3.png, $0.04) expôs 2 problemas que invalidavam parcialmente os commits 1-4/4 da Pré-Fase 6: (a) fato-013 — aspectRatio '4:5' retorna HTTP 400 (não existe na API Imagen 4; suportados: 1:1, 9:16, 16:9, 4:3, 3:4); (b) fato-014 — isolamento de hex em Block 1 NÃO impede Imagen de renderizar hex como texto na imagem (smoke v3.0 mostrou '#9E7F3E' e fragmentos '#OE5F0E1714' renderizados no selo gerado). DECISÃO ARQUITETURAL FORÇADA PELA EVIDÊNCIA: (1) aspect ratio 4:5 → 3:4 em todos os arquivos; (2) template v3.0 → v3.1 com BLOCK 1 SEMANTIC-ONLY (zero hex no prompt); (3) hex permanece em CLIENTE.md como brand reference humana; (4) agente traduz hex → descriptor em runtime via mapa canônico (M.Fer e KLL mapeados); (5) ABORT-if-hex guard em generate-images.ps1 v1.1.0; (6) VALIDATION_PRE_SUBMIT ganha 2 checks (grep '#' = 0, grep 'XXNNNN' = 0). PRINCÍPIO OPERACIONAL HONRADO: smoke test ANTES de commit (vs anti-pattern dos commits 1-4/4 que versionaram solução antes de validar empíricamente). Smoke test v3.1 (smoke-test-mfer-v31.png, $0.04) passou 5/5 critérios: Bug 1 resolvido, Bug 2 resolvido, paleta verde-noite/papel, aspect 3:4, estética letterpress engraving. Pipeline NÃO re-rodado em ESG ainda — esta sessão prepara terreno definitivo pra *redo-wave task_id=86ahkb5jc autorizado por humano.",
+    "arquivos_afetados": [
+      "squads/kll-marketing/tools/imagen-prompt-template.md (v3.0.0 → v3.1.0)",
+      "squads/kll-marketing/agents/mkt-art-director.md (v3.0.0 → v3.1.0)",
+      "squads/kll-marketing/tools/generate-images.ps1 (v1.0.0 → v1.1.0)",
+      "Cerebelo/_Sistema/fatos.json (+fato-013 +fato-014)",
+      "Cerebelo/_Sistema/timeline.json (este evento)",
+      "Cerebelo/_Sistema/tarefas/ativas/2026-05-19-pre-fase6-art-director-v3.md (amendment)"
+    ],
+    "agente": "@humano + IA",
+    "commit_ref": "[pre-fase6] (5-8/4)",
+    "branch": "fase5/imagen-integration",
+    "smoke_tests": [
+      "smoke-test-mfer-v3.png — v3.0 falhou (hex renderizado + aspect 4:5 inválido)",
+      "smoke-test-mfer-v31.png — v3.1 passou 5/5"
+    ]
+  },
+  {
+    "data": "2026-05-21",
+    "tipo": "encerramento",
+    "titulo": "C01 ESG/M.Fer fechado — publicação parcial + fato-015-candidato + Aprendizados consolidados",
+    "descricao": "Task ClickUp 86ahkb5jc (ESG no Agronegócio — M.Ferreira Advogados) fechada com publicação parcial autorizada pelo humano (gate P3). Wave 3 RE-DO via @mkt-art-director v3.1 (zero-hex prompt, aspect 3:4, whitelists composition+estetica) entregou 9/9 imagens com custo de $0.36: 4 aprovados (slides 3, 6, 7, 8), 3 concerns com edição manual leve em Canva (slides 2, 4, 5), 2 fail-strict refeitos manualmente em Canva usando M.01 monograma + W.01 selo (slides 1, 9). Custo extra: R$ 0 (apenas tempo humano de design). Status ClickUp: 'aguardando aprovação' → 'APROVADO' com nota explicativa. Notas de Revisão atualizada com detalhamento por slide. Comentário no ClickUp resumindo evolução squad v2.1 → v3.1 (4 bugs resolvidos: fato-011, fato-012, fato-013, fato-014). Descoberta arquitetural fato-015-candidato registrada (texto-leak via headers de bloco + descritores semânticos, sample insuficiente pra consolidar — aguarda 3-5 reproduções). Aprendizados.md criado em Cerebelo/_Sistema/ com 3 entradas consolidadas: (1) limite empírico do Imagen 4 (~20-25% variance — squad é produtividade assistida, não publicação autônoma), (2) smoke test ANTES de commit (corolário de P6), (3) vocabulário do prompt = endereço de dataset (whitelist > freestyle). Audit dry-run dos 8 squads executado (RAG table). Decisão de redesign da Fase 6: polling cabeará 'aguardando aprovação' como gate humano obrigatório, não bypass. Squad evoluiu de pioneer-e2e bruto pra produção-assistida-revisada. Pré-Fase 6 fechada.",
+    "arquivos_afetados": [
+      "Cerebelo/_Sistema/fatos.json (+fato-015-candidato)",
+      "Cerebelo/_Sistema/Aprendizados.md (novo — 3 entradas consolidadas)",
+      "Cerebelo/_Sistema/timeline.json (este evento)",
+      "ClickUp task 86ahkb5jc (status APROVADO + Notas de Revisão + comment)",
+      "clientes/mfer/marketing/2026-05/c01-esg-agronegocio/slides-manifest.md (v3.1 RE-DO)"
+    ],
+    "agente": "@humano (gate P3) + IA",
+    "commit_ref": "[pre-fase6] (9/9)",
+    "branch": "fase5/imagen-integration",
+    "task_clickup_origem": "86ahkb5jc (ESG no Agronegócio — M.Fer)",
+    "task_clickup_status_final": "APROVADO",
+    "publicacao": "parcial — 4 squad + 3 ajuste manual + 2 refeitos manualmente"
+  },
+  {
+    "data": "2026-05-19",
+    "tipo": "arquitetura",
+    "titulo": "Fase 6 + Fase 7 — Polling daemon Python + @comm-gmail (Hermes, L5)",
+    "descricao": "Fase 6 (polling) e Fase 7 (email) entregues juntas na branch fase6/polling-and-email com 6 commits atômicos. Fase 6: daemon Python 3.11 em tools/polling/ que varre a cada 5min as 8 lists do Folder Squads via ClickUp REST API (não MCP). Componentes: config.py (SQUAD_LISTS com squad+regulated+maturity, custom field IDs fato-005, STATUS preservando acentuação fato-008), state.py (mutex portalocker Windows+Linux compat + TTL 2× SQUAD_TIMEOUT anti-deadlock + retry quota), clickup_client.py (REST + backoff 429), dispatcher.py (subprocess claude -p em sequência 3-step: @kll-master *route → @dir-{area} *receive-demand → @squad-orchestrator *run-squad, timeout 1800s, logs em Cerebelo/04-Logs-Agentes/), run.py (whitelist 48h dev.grupokll@gmail.com, rate limit 20/h global + 5/h per-cliente P9, killswitch arquivo paused, skip BLOCKED squads, graceful shutdown SIGINT/SIGTERM), heartbeat.py (daily update + silence alert >24h idempotente). Decisão consciente: kll-gestao BLOCKED_LGPD + kll-rpa BLOCKED_N8N (audit-squads-2026-05-21.md). Fase 7: @comm-gmail/Hermes (L5 Comunicação — primeiro agente desta camada), smtplib + Gmail App Password, 3 templates HTML zero-imagem (aguardando-aprovacao, erro, silencio), princípio inviolável fato-015-candidato: email diz 'revisar' nunca 'aprovado'. Squad maturity tag em todo email (VALIDADO_E2E/NAO_VALIDADO/BLOCKED_*) + regulated warning para juridico/contabil/tributario (P5). Registry 61→62 agentes (+L5 Hermes). Setup VPS Hostinger via systemd documentado em docs/setup/configurar-polling-vps.md (10 passos copy-paste). Daemon NÃO foi rodado nesta sessão — humano valida primeiro cycle na VPS antes do merge (princípio P6 + fato-008: smoke test antes de deploy).",
+    "arquivos_afetados": [
+      "tools/polling/__init__.py",
+      "tools/polling/config.py",
+      "tools/polling/state.py",
+      "tools/polling/clickup_client.py",
+      "tools/polling/dispatcher.py",
+      "tools/polling/run.py",
+      "tools/polling/heartbeat.py",
+      "tools/polling/email_sender.py",
+      "tools/polling/requirements.txt",
+      "tools/polling/README.md",
+      "tools/polling/templates/email-aguardando-aprovacao.html",
+      "tools/polling/templates/email-erro.html",
+      "tools/polling/templates/email-heartbeat-silencio.html",
+      ".claude/agents/comm-gmail.md",
+      "docs/setup/configurar-polling-vps.md",
+      ".env.example",
+      ".gitignore",
+      "Cerebelo/_Sistema/fatos.json (+fato-016, fato-017)",
+      "Cerebelo/_Sistema/timeline.json (este evento)",
+      "Cerebelo/_Sistema/agents-registry.json (v1.2.0 → v1.3.0, 61 → 62 agentes)",
+      "Cerebelo/_Sistema/tarefas/ativas/2026-05-19-fase6-polling-and-email.md"
+    ],
+    "agente": "@humano + IA",
+    "commit_ref": "[fase6+7] (1-6/6)",
+    "branch": "fase6/polling-and-email",
+    "merged_main": false,
+    "proxima_acao_humana": "Executar docs/setup/configurar-polling-vps.md na VPS Hostinger. Validar primeiro polling cycle (1 task de teste no kll-marketing → email chega). Se OK → merge branch. Se fail → diagnóstico via journalctl + retry."
+  }
+]

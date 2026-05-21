@@ -1,0 +1,98 @@
+squad:
+  id: kll-ia
+  name: Squad IA
+  version: 1.0.0
+  owner: leonardo@kll
+  layer: L2
+  director: dir-ia
+  qa_agent: qa-ia
+  description: >
+    Squad de produto IA. Constrói agentes e squads para clientes da KLL
+    aplicando a metodologia AIOX. Foco: arquitetura, prompt engineering,
+    RAG/dataset, avaliação.
+
+agents:
+  - id: ai-architect
+    file: agents/ai-architect.md
+    role: Arquitetura de novos agentes/squads para clientes (metodologia AIOX)
+  - id: ai-prompt
+    file: agents/ai-prompt.md
+    role: Engenharia e refinamento de prompts e skills
+  - id: ai-trainer
+    file: agents/ai-trainer.md
+    role: Curadoria de exemplos, RAG, fine-tuning leve, dataset prep
+  - id: ai-evaluator
+    file: agents/ai-evaluator.md
+    role: Avaliação de qualidade de outputs (eval framework, A/B)
+
+dependencies:
+  upstream:
+    - layer: L0
+      agent: kll-master
+    - layer: L1
+      agent: dir-ia
+  downstream:
+    - layer: L3
+      agent: qa-ia
+    - layer: L5
+      agents: [comm-clickup, comm-drive, comm-telegram, comm-gmail]
+  context:
+    - layer: L4
+      agent: mem-context-loader
+
+stack:
+  llm: anthropic-claude-sonnet
+  orchestration: kll-master
+  state: clickup
+  storage: gdrive
+  rag: qdrant
+  observability: langfuse
+
+tasks:
+  - arquitetar-agente-cliente
+  - refinar-prompt-existente
+  - montar-dataset-rag
+  - rodar-eval-agente
+
+templates:
+  - arquitetura-agente
+  - prompt-template-base
+  - eval-framework
+
+checklists:
+  - qa-ia
+
+orchestration_agents:
+  director:
+    id: dir-ia
+    file: agents/dir-ia.md
+    layer: L1
+  orchestrator:
+    id: squad-orchestrator
+    file: agents/squad-orchestrator.md
+    layer: L2-orchestrator
+  qa:
+    id: qa-ia
+    file: agents/qa-ia.md
+    layer: L3
+
+orchestration:
+  mode: routing
+  sequence:
+    - ai-architect
+    - ai-prompt
+    - ai-trainer
+    - ai-evaluator
+  resume_map:
+    Briefing: __original_agent__
+    Pesquisa: __original_agent__
+    Execução: __original_agent__
+    QA: qa-ia
+    Tudo: __original_agent__
+
+tags:
+  - orchestrated
+  - phase-1-mvp
+
+brand:
+  icon: '🧠'

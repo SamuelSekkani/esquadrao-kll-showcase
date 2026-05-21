@@ -1,0 +1,98 @@
+{
+  "version": "1.3.0",
+  "generated_at": "2026-05-19",
+  "phase": 6,
+  "notes": "Registry de agentes do Esquadrão KLL. status='refined' = persona/frameworks/disclaimers detalhados. status='generic' = instância de template (estrutura funcional, sem refinamento de persona). Fase 4 adicionou @kll-master (L0, codename Nexus). Fase 5 reescreveu @mkt-art-director v1→v2 e Pré-Fase 6 evoluiu pra v3.1 (CRITICAL_RULE_ZERO_HEX + whitelists + 3:4 nativo). Fase 6+7 adicionou @comm-gmail (L5 Comunicação, codename Hermes) — primeiro agente da camada L5 do Esquadrão KLL. Mensageiro institucional usado pelo daemon de polling (tools/polling/run.py) para notificar humano via email Gmail SMTP. Princípio fato-015-candidato: email sempre diz 'revisar' nunca 'aprovado'.",
+  "summary": {
+    "total": 62,
+    "generic": 25,
+    "refined": 37,
+    "by_layer": {
+      "L0": 1,
+      "L1": 8,
+      "L2-orchestrator": 8,
+      "L2": 36,
+      "L3": 8,
+      "L5": 1
+    }
+  },
+  "agents": [
+    { "id": "kll-master",           "squad": "ROOT",             "layer": "L0",              "file": ".claude/agents/kll-master.md",                         "status": "generic", "regulated": false, "sandbox": false, "codename": "Nexus", "aliases": ["master", "kll-master", "orchestrator-root", "nexus"] },
+
+    { "id": "dir-marketing",        "squad": "kll-marketing",    "layer": "L1",              "file": "squads/kll-marketing/agents/dir-marketing.md",         "status": "generic", "regulated": false, "sandbox": false },
+    { "id": "squad-orchestrator",   "squad": "kll-marketing",    "layer": "L2-orchestrator", "file": "squads/kll-marketing/agents/squad-orchestrator.md",    "status": "generic", "regulated": false, "sandbox": false },
+    { "id": "qa-marketing",         "squad": "kll-marketing",    "layer": "L3",              "file": "squads/kll-marketing/agents/qa-marketing.md",          "status": "generic", "regulated": false, "sandbox": false },
+    { "id": "mkt-strategist",       "squad": "kll-marketing",    "layer": "L2",              "file": "squads/kll-marketing/agents/mkt-strategist.md",        "status": "refined", "regulated": false, "sandbox": false },
+    { "id": "mkt-copy",             "squad": "kll-marketing",    "layer": "L2",              "file": "squads/kll-marketing/agents/mkt-copy.md",              "status": "refined", "regulated": false, "sandbox": false },
+    { "id": "mkt-art-director",     "squad": "kll-marketing",    "layer": "L2",              "file": "squads/kll-marketing/agents/mkt-art-director.md",      "status": "refined", "regulated": false, "sandbox": false },
+    { "id": "mkt-social",           "squad": "kll-marketing",    "layer": "L2",              "file": "squads/kll-marketing/agents/mkt-social.md",            "status": "refined", "regulated": false, "sandbox": false },
+    { "id": "mkt-traffic",          "squad": "kll-marketing",    "layer": "L2",              "file": "squads/kll-marketing/agents/mkt-traffic.md",           "status": "refined", "regulated": false, "sandbox": false },
+    { "id": "mkt-seo",              "squad": "kll-marketing",    "layer": "L2",              "file": "squads/kll-marketing/agents/mkt-seo.md",               "status": "refined", "regulated": false, "sandbox": false },
+    { "id": "mkt-analyst",          "squad": "kll-marketing",    "layer": "L2",              "file": "squads/kll-marketing/agents/mkt-analyst.md",           "status": "refined", "regulated": false, "sandbox": false },
+
+    { "id": "dir-diagnostico",      "squad": "kll-diagnostico",  "layer": "L1",              "file": "squads/kll-diagnostico/agents/dir-diagnostico.md",     "status": "generic", "regulated": false, "sandbox": false },
+    { "id": "squad-orchestrator",   "squad": "kll-diagnostico",  "layer": "L2-orchestrator", "file": "squads/kll-diagnostico/agents/squad-orchestrator.md",  "status": "generic", "regulated": false, "sandbox": false },
+    { "id": "qa-diagnostico",       "squad": "kll-diagnostico",  "layer": "L3",              "file": "squads/kll-diagnostico/agents/qa-diagnostico.md",      "status": "generic", "regulated": false, "sandbox": false },
+    { "id": "diag-questionnaire",   "squad": "kll-diagnostico",  "layer": "L2",              "file": "squads/kll-diagnostico/agents/diag-questionnaire.md",  "status": "refined", "regulated": false, "sandbox": false },
+    { "id": "diag-marca360",        "squad": "kll-diagnostico",  "layer": "L2",              "file": "squads/kll-diagnostico/agents/diag-marca360.md",       "status": "refined", "regulated": false, "sandbox": false },
+    { "id": "diag-strategist",      "squad": "kll-diagnostico",  "layer": "L2",              "file": "squads/kll-diagnostico/agents/diag-strategist.md",     "status": "refined", "regulated": false, "sandbox": false },
+    { "id": "diag-writer",          "squad": "kll-diagnostico",  "layer": "L2",              "file": "squads/kll-diagnostico/agents/diag-writer.md",         "status": "refined", "regulated": false, "sandbox": false },
+
+    { "id": "dir-gestao",           "squad": "kll-gestao",       "layer": "L1",              "file": "squads/kll-gestao/agents/dir-gestao.md",               "status": "generic", "regulated": false, "sandbox": false },
+    { "id": "squad-orchestrator",   "squad": "kll-gestao",       "layer": "L2-orchestrator", "file": "squads/kll-gestao/agents/squad-orchestrator.md",       "status": "generic", "regulated": false, "sandbox": false },
+    { "id": "qa-gestao",            "squad": "kll-gestao",       "layer": "L3",              "file": "squads/kll-gestao/agents/qa-gestao.md",                "status": "generic", "regulated": false, "sandbox": false },
+    { "id": "gest-financeiro",      "squad": "kll-gestao",       "layer": "L2",              "file": "squads/kll-gestao/agents/gest-financeiro.md",          "status": "refined", "regulated": false, "sandbox": false },
+    { "id": "gest-comercial",       "squad": "kll-gestao",       "layer": "L2",              "file": "squads/kll-gestao/agents/gest-comercial.md",           "status": "refined", "regulated": false, "sandbox": false },
+    { "id": "gest-okr",             "squad": "kll-gestao",       "layer": "L2",              "file": "squads/kll-gestao/agents/gest-okr.md",                 "status": "refined", "regulated": false, "sandbox": false },
+    { "id": "gest-pessoas",         "squad": "kll-gestao",       "layer": "L2",              "file": "squads/kll-gestao/agents/gest-pessoas.md",             "status": "refined", "regulated": false, "sandbox": false },
+    { "id": "gest-process",         "squad": "kll-gestao",       "layer": "L2",              "file": "squads/kll-gestao/agents/gest-process.md",             "status": "refined", "regulated": false, "sandbox": false },
+
+    { "id": "dir-juridico",         "squad": "kll-juridico",     "layer": "L1",              "file": "squads/kll-juridico/agents/dir-juridico.md",           "status": "generic", "regulated": true,  "sandbox": false },
+    { "id": "squad-orchestrator",   "squad": "kll-juridico",     "layer": "L2-orchestrator", "file": "squads/kll-juridico/agents/squad-orchestrator.md",     "status": "generic", "regulated": true,  "sandbox": false },
+    { "id": "qa-juridico",          "squad": "kll-juridico",     "layer": "L3",              "file": "squads/kll-juridico/agents/qa-juridico.md",            "status": "generic", "regulated": true,  "sandbox": false },
+    { "id": "jur-compliance",       "squad": "kll-juridico",     "layer": "L2",              "file": "squads/kll-juridico/agents/jur-compliance.md",         "status": "refined", "regulated": true,  "sandbox": false },
+    { "id": "jur-contracts",        "squad": "kll-juridico",     "layer": "L2",              "file": "squads/kll-juridico/agents/jur-contracts.md",          "status": "refined", "regulated": true,  "sandbox": false },
+    { "id": "jur-empresarial",      "squad": "kll-juridico",     "layer": "L2",              "file": "squads/kll-juridico/agents/jur-empresarial.md",        "status": "refined", "regulated": true,  "sandbox": false },
+    { "id": "jur-trabalhista",      "squad": "kll-juridico",     "layer": "L2",              "file": "squads/kll-juridico/agents/jur-trabalhista.md",        "status": "refined", "regulated": true,  "sandbox": false },
+
+    { "id": "dir-contabil",         "squad": "kll-contabil",     "layer": "L1",              "file": "squads/kll-contabil/agents/dir-contabil.md",           "status": "generic", "regulated": true,  "sandbox": false },
+    { "id": "squad-orchestrator",   "squad": "kll-contabil",     "layer": "L2-orchestrator", "file": "squads/kll-contabil/agents/squad-orchestrator.md",     "status": "generic", "regulated": true,  "sandbox": false },
+    { "id": "qa-contabil",          "squad": "kll-contabil",     "layer": "L3",              "file": "squads/kll-contabil/agents/qa-contabil.md",            "status": "generic", "regulated": true,  "sandbox": false },
+    { "id": "cont-fiscal",          "squad": "kll-contabil",     "layer": "L2",              "file": "squads/kll-contabil/agents/cont-fiscal.md",            "status": "refined", "regulated": true,  "sandbox": false },
+    { "id": "cont-folha",           "squad": "kll-contabil",     "layer": "L2",              "file": "squads/kll-contabil/agents/cont-folha.md",             "status": "refined", "regulated": true,  "sandbox": false },
+    { "id": "cont-dre",             "squad": "kll-contabil",     "layer": "L2",              "file": "squads/kll-contabil/agents/cont-dre.md",               "status": "refined", "regulated": true,  "sandbox": false },
+    { "id": "cont-empresa-aberta",  "squad": "kll-contabil",     "layer": "L2",              "file": "squads/kll-contabil/agents/cont-empresa-aberta.md",    "status": "refined", "regulated": true,  "sandbox": false },
+
+    { "id": "dir-tributario",       "squad": "kll-tributario",   "layer": "L1",              "file": "squads/kll-tributario/agents/dir-tributario.md",       "status": "generic", "regulated": true,  "sandbox": true  },
+    { "id": "squad-orchestrator",   "squad": "kll-tributario",   "layer": "L2-orchestrator", "file": "squads/kll-tributario/agents/squad-orchestrator.md",   "status": "generic", "regulated": true,  "sandbox": true  },
+    { "id": "qa-tributario",        "squad": "kll-tributario",   "layer": "L3",              "file": "squads/kll-tributario/agents/qa-tributario.md",        "status": "generic", "regulated": true,  "sandbox": true  },
+    { "id": "trib-planning",        "squad": "kll-tributario",   "layer": "L2",              "file": "squads/kll-tributario/agents/trib-planning.md",        "status": "refined", "regulated": true,  "sandbox": true  },
+    { "id": "trib-elisao",          "squad": "kll-tributario",   "layer": "L2",              "file": "squads/kll-tributario/agents/trib-elisao.md",          "status": "refined", "regulated": true,  "sandbox": true  },
+    { "id": "trib-recovery",        "squad": "kll-tributario",   "layer": "L2",              "file": "squads/kll-tributario/agents/trib-recovery.md",        "status": "refined", "regulated": true,  "sandbox": true  },
+    { "id": "trib-internacional",   "squad": "kll-tributario",   "layer": "L2",              "file": "squads/kll-tributario/agents/trib-internacional.md",   "status": "refined", "regulated": true,  "sandbox": true  },
+    { "id": "trib-software-bridge", "squad": "kll-tributario",   "layer": "L2",              "file": "squads/kll-tributario/agents/trib-software-bridge.md", "status": "refined", "regulated": true,  "sandbox": true  },
+
+    { "id": "dir-ia",               "squad": "kll-ia",           "layer": "L1",              "file": "squads/kll-ia/agents/dir-ia.md",                       "status": "generic", "regulated": false, "sandbox": false },
+    { "id": "squad-orchestrator",   "squad": "kll-ia",           "layer": "L2-orchestrator", "file": "squads/kll-ia/agents/squad-orchestrator.md",           "status": "generic", "regulated": false, "sandbox": false },
+    { "id": "qa-ia",                "squad": "kll-ia",           "layer": "L3",              "file": "squads/kll-ia/agents/qa-ia.md",                        "status": "generic", "regulated": false, "sandbox": false },
+    { "id": "ai-architect",         "squad": "kll-ia",           "layer": "L2",              "file": "squads/kll-ia/agents/ai-architect.md",                 "status": "refined", "regulated": false, "sandbox": false },
+    { "id": "ai-prompt",            "squad": "kll-ia",           "layer": "L2",              "file": "squads/kll-ia/agents/ai-prompt.md",                    "status": "refined", "regulated": false, "sandbox": false },
+    { "id": "ai-trainer",           "squad": "kll-ia",           "layer": "L2",              "file": "squads/kll-ia/agents/ai-trainer.md",                   "status": "refined", "regulated": false, "sandbox": false },
+    { "id": "ai-evaluator",         "squad": "kll-ia",           "layer": "L2",              "file": "squads/kll-ia/agents/ai-evaluator.md",                 "status": "refined", "regulated": false, "sandbox": false },
+
+    { "id": "dir-rpa",              "squad": "kll-rpa",          "layer": "L1",              "file": "squads/kll-rpa/agents/dir-rpa.md",                     "status": "generic", "regulated": false, "sandbox": false },
+    { "id": "squad-orchestrator",   "squad": "kll-rpa",          "layer": "L2-orchestrator", "file": "squads/kll-rpa/agents/squad-orchestrator.md",          "status": "generic", "regulated": false, "sandbox": false },
+    { "id": "qa-rpa",               "squad": "kll-rpa",          "layer": "L3",              "file": "squads/kll-rpa/agents/qa-rpa.md",                      "status": "generic", "regulated": false, "sandbox": false },
+    { "id": "rpa-developer",        "squad": "kll-rpa",          "layer": "L2",              "file": "squads/kll-rpa/agents/rpa-developer.md",               "status": "refined", "regulated": false, "sandbox": false },
+    { "id": "rpa-integrator",       "squad": "kll-rpa",          "layer": "L2",              "file": "squads/kll-rpa/agents/rpa-integrator.md",              "status": "refined", "regulated": false, "sandbox": false },
+    { "id": "rpa-monitor",          "squad": "kll-rpa",          "layer": "L2",              "file": "squads/kll-rpa/agents/rpa-monitor.md",                 "status": "refined", "regulated": false, "sandbox": false },
+
+    { "id": "comm-gmail",           "squad": "ROOT",             "layer": "L5",              "file": ".claude/agents/comm-gmail.md",                         "status": "refined", "regulated": false, "sandbox": false, "codename": "Hermes", "aliases": ["hermes", "comm-gmail", "mensageiro"] }
+  ],
+  "templates": [
+    { "id": "director-template",     "file": "squads/_templates/director-template.md",     "version": "1.0.0", "layer": "L1" },
+    { "id": "orchestrator-template", "file": "squads/_templates/orchestrator-template.md", "version": "1.0.0", "layer": "L2-orchestrator" },
+    { "id": "qa-template",           "file": "squads/_templates/qa-template.md",           "version": "1.0.0", "layer": "L3" },
+    { "id": "agent-l2-template",     "file": "squads/_templates/agent-l2-template.md",     "version": "1.0.0", "layer": "L2" }
+  ]
+}

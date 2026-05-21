@@ -1,0 +1,99 @@
+squad:
+  id: kll-diagnostico
+  name: Squad Diagnóstico / Consultoria
+  version: 1.0.0
+  owner: leonardo@kll
+  layer: L2
+  director: dir-diagnostico
+  qa_agent: qa-diagnostico
+  description: >
+    Squad de execução de diagnóstico de empresas e consultoria proprietária KLL.
+    Aplica o questionário diagnóstico, analisa via Marca 360°, formula estratégia
+    Venda Leve vs. Venda Bruta e entrega relatório final no padrão KLL.
+
+agents:
+  - id: diag-questionnaire
+    file: agents/diag-questionnaire.md
+    role: Aplicação e tabulação do questionário diagnóstico KLL
+  - id: diag-marca360
+    file: agents/diag-marca360.md
+    role: Análise pelo framework Marca 360° (4 camadas)
+  - id: diag-strategist
+    file: agents/diag-strategist.md
+    role: Formulação da estratégia Venda Leve vs. Venda Bruta
+  - id: diag-writer
+    file: agents/diag-writer.md
+    role: Redação do relatório de diagnóstico no padrão KLL
+
+dependencies:
+  upstream:
+    - layer: L0
+      agent: kll-master
+    - layer: L1
+      agent: dir-diagnostico
+  downstream:
+    - layer: L3
+      agent: qa-diagnostico
+    - layer: L5
+      agents: [comm-clickup, comm-drive, comm-telegram, comm-gmail]
+  context:
+    - layer: L4
+      agent: mem-context-loader
+
+stack:
+  llm: anthropic-claude-sonnet
+  orchestration: kll-master
+  state: clickup
+  storage: gdrive
+  rag: qdrant
+  observability: langfuse
+
+tasks:
+  - aplicar-questionario-diagnostico
+  - gerar-relatorio-marca360
+  - formular-estrategia-venda
+  - entregar-diagnostico-completo
+
+templates:
+  - questionario-base
+  - framework-marca360
+  - estrategia-venda-leve-bruta
+  - relatorio-diagnostico-kll
+
+checklists:
+  - qa-diagnostico
+
+orchestration_agents:
+  director:
+    id: dir-diagnostico
+    file: agents/dir-diagnostico.md
+    layer: L1
+  orchestrator:
+    id: squad-orchestrator
+    file: agents/squad-orchestrator.md
+    layer: L2-orchestrator
+  qa:
+    id: qa-diagnostico
+    file: agents/qa-diagnostico.md
+    layer: L3
+
+orchestration:
+  mode: linear-pipeline
+  sequence:
+    - diag-questionnaire
+    - diag-marca360
+    - diag-strategist
+    - diag-writer
+  resume_map:
+    Briefing: diag-questionnaire
+    Pesquisa: diag-marca360
+    Execução: diag-strategist
+    QA: qa-diagnostico
+    Tudo: diag-questionnaire
+
+tags:
+  - orchestrated
+  - phase-1-mvp
+
+brand:
+  icon: '🩺'

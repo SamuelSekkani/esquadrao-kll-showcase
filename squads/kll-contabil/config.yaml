@@ -1,0 +1,106 @@
+squad:
+  id: kll-contabil
+  name: Squad Contabilidade
+  version: 1.0.0
+  owner: leonardo@kll
+  layer: L2
+  director: dir-contabil
+  qa_agent: qa-contabil
+  description: >
+    Squad contábil de execução. Área REGULADA — todo output é preparatório e
+    sujeito à homologação do(a) contador(a) responsável (CRC ativo).
+  regulated: true
+  regulation_authority: CFC/CRC
+  disclaimer: |
+    Este output é uma apuração/análise contábil PREPARATÓRIA produzida por
+    agente assistido por IA. Está SUJEITO à HOMOLOGAÇÃO do(a) contador(a)
+    responsável (CRC ativo). Toda obrigação acessória, declaração e
+    encerramento deve ser conferido e assinado por profissional habilitado.
+    Citar legislação fiscal vigente ao período de competência.
+
+agents:
+  - id: cont-fiscal
+    file: agents/cont-fiscal.md
+    role: Apuração e classificação fiscal, SPED, regimes tributários (operacional)
+  - id: cont-folha
+    file: agents/cont-folha.md
+    role: Folha de pagamento, encargos sociais, eSocial
+  - id: cont-dre
+    file: agents/cont-dre.md
+    role: Fechamento contábil, DRE, balanço patrimonial
+  - id: cont-empresa-aberta
+    file: agents/cont-empresa-aberta.md
+    role: Abertura, alteração e baixa de empresas
+
+dependencies:
+  upstream:
+    - layer: L0
+      agent: kll-master
+    - layer: L1
+      agent: dir-contabil
+  downstream:
+    - layer: L3
+      agent: qa-contabil
+    - layer: L5
+      agents: [comm-clickup, comm-drive, comm-telegram, comm-gmail]
+  context:
+    - layer: L4
+      agent: mem-context-loader
+
+stack:
+  llm: anthropic-claude-sonnet
+  orchestration: kll-master
+  state: clickup
+  storage: gdrive
+  rag: qdrant
+  observability: langfuse
+
+tasks:
+  - apurar-impostos-mensal
+  - gerar-dre-mensal
+  - processar-folha-mensal
+  - abrir-empresa-passo-a-passo
+
+templates:
+  - dre-padrao
+  - checklist-abertura-empresa
+  - relatorio-fiscal-mensal
+
+checklists:
+  - qa-contabil
+
+orchestration_agents:
+  director:
+    id: dir-contabil
+    file: agents/dir-contabil.md
+    layer: L1
+  orchestrator:
+    id: squad-orchestrator
+    file: agents/squad-orchestrator.md
+    layer: L2-orchestrator
+  qa:
+    id: qa-contabil
+    file: agents/qa-contabil.md
+    layer: L3
+
+orchestration:
+  mode: routing
+  sequence:
+    - cont-fiscal
+    - cont-folha
+    - cont-dre
+    - cont-empresa-aberta
+  resume_map:
+    Briefing: __original_agent__
+    Pesquisa: __original_agent__
+    Execução: __original_agent__
+    QA: qa-contabil
+    Tudo: __original_agent__
+
+tags:
+  - orchestrated
+  - phase-1-mvp
+  - regulated
+
+brand:
+  icon: '🧾'

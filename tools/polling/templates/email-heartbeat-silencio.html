@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>[Esquadrão KLL] Polling em silêncio</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #FBFAF7; padding: 24px; color: #090A0A; line-height: 1.5; }
+  .container { max-width: 600px; margin: 0 auto; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .header { background: #ef6c00; color: white; padding: 24px; }
+  .header h1 { margin: 0; font-size: 20px; font-weight: 600; }
+  .header p { margin: 8px 0 0; opacity: 0.9; font-size: 13px; }
+  .content { padding: 24px; }
+  .card { padding: 14px 16px; border-radius: 6px; margin: 12px 0; font-size: 14px; }
+  .card-warn { background: #fff3e0; color: #e65100; border-left: 3px solid #ef6c00; }
+  .card-info { background: #f5f5f5; border-left: 3px solid #888; }
+  .footer { padding: 14px 24px; background: #fafafa; font-size: 11px; color: #888; border-top: 1px solid #eee; line-height: 1.5; }
+  pre { background: #f5f5f5; padding: 12px; border-radius: 4px; overflow-x: auto; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>⚠️ Polling em silêncio</h1>
+    <p>Daemon sem atividade — Esquadrão KLL</p>
+  </div>
+  <div class="content">
+    <div class="card card-warn">
+      O daemon de polling não processou <strong>nenhuma task</strong> nas últimas <strong>{{hours}}h</strong>.
+    </div>
+
+    <div class="card card-info">
+      <strong>Possíveis causas:</strong>
+      <ul>
+        <li>Killswitch ativo (<code>tools/polling/paused</code> com conteúdo)</li>
+        <li>Daemon parado (<code>systemctl status esquadrao-kll-polling</code>)</li>
+        <li>ClickUp API com falha</li>
+        <li>Realmente nenhuma task criada no período</li>
+      </ul>
+    </div>
+
+    <div class="card card-info">
+      <strong>Diagnóstico rápido (SSH na VPS):</strong>
+      <pre>
+sudo systemctl status esquadrao-kll-polling
+sudo journalctl -u esquadrao-kll-polling --since '1 day ago'
+cat /opt/esquadrao-kll/tools/polling/paused
+tail -50 /opt/esquadrao-kll/Cerebelo/04-Logs-Agentes/polling-$(date +%Y-%m-%d).log</pre>
+    </div>
+  </div>
+  <div class="footer">
+    Este alerta é enviado <strong>uma única vez</strong> por janela de silêncio.<br>
+    Quando o daemon voltar a processar tasks, o flag é resetado automaticamente.<br>
+    Sistema Esquadrão KLL v1.0 — gerado automaticamente por @comm-gmail (Hermes).
+  </div>
+</div>
+</body>
+</html>

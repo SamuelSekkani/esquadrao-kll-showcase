@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>[Esquadrão KLL] Erro</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #FBFAF7; padding: 24px; color: #090A0A; line-height: 1.5; }
+  .container { max-width: 600px; margin: 0 auto; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .header { background: #b71c1c; color: white; padding: 24px; }
+  .header h1 { margin: 0; font-size: 20px; font-weight: 600; }
+  .header p { margin: 8px 0 0; opacity: 0.9; font-size: 13px; }
+  .content { padding: 24px; }
+  .card { padding: 14px 16px; border-radius: 6px; margin: 12px 0; font-size: 14px; }
+  .card-error { background: #ffebee; color: #b71c1c; border-left: 3px solid #c62828; }
+  .card-info { background: #f5f5f5; border-left: 3px solid #888; }
+  .metadata { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+  .metadata-item { padding: 12px 14px; background: #fafafa; border-left: 3px solid #b71c1c; }
+  .metadata-item .label { font-size: 10px; color: #666; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600; }
+  .metadata-item .value { font-size: 14px; font-weight: 500; margin-top: 4px; color: #090A0A; word-break: break-word; font-family: monospace; }
+  .cta { display: inline-block; background: #052B68; color: white !important; padding: 12px 24px; border-radius: 4px; text-decoration: none; margin-top: 18px; font-weight: 500; font-size: 14px; }
+  .footer { padding: 14px 24px; background: #fafafa; font-size: 11px; color: #888; border-top: 1px solid #eee; line-height: 1.5; }
+  pre { background: #f5f5f5; padding: 12px; border-radius: 4px; overflow-x: auto; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🔴 Erro no dispatcher</h1>
+    <p>Task falhou ao processar — Esquadrão KLL</p>
+  </div>
+  <div class="content">
+    <div class="card card-error">
+      O squad <strong>{{squad}}</strong> não completou a task <strong>{{task_id}}</strong>.
+    </div>
+
+    <div class="metadata">
+      <div class="metadata-item"><div class="label">Task ID</div><div class="value">{{task_id}}</div></div>
+      <div class="metadata-item"><div class="label">Squad</div><div class="value">{{squad}}</div></div>
+    </div>
+
+    <div class="card card-info">
+      <strong>Detalhes do erro:</strong>
+      <pre>{{error}}</pre>
+    </div>
+
+    <div class="card card-info">
+      <strong>Próximos passos:</strong>
+      <ul>
+        <li>Logs do step específico em <code>Cerebelo/04-Logs-Agentes/{YYYY-MM-DD}/{{task_id}}-*.log</code></li>
+        <li>Logs do daemon em <code>Cerebelo/04-Logs-Agentes/polling-{YYYY-MM-DD}.log</code></li>
+        <li>Se for problema persistente: <code>touch tools/polling/paused</code> (com motivo) e investigar</li>
+      </ul>
+    </div>
+
+    <a href="{{task_url}}" class="cta">Abrir no ClickUp →</a>
+  </div>
+  <div class="footer">
+    O daemon NÃO tentou o retry automaticamente (retry quota 1× após 30min — ver state.py).<br>
+    Sistema Esquadrão KLL v1.0 — gerado automaticamente por @comm-gmail (Hermes).
+  </div>
+</div>
+</body>
+</html>

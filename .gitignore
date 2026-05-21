@@ -1,0 +1,43 @@
+# Node
+node_modules/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+**/.DS_Store
+**/Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Secrets (real .env never committed)
+.env
+!.env.example
+
+# Claude local settings (per-machine permissions)
+.claude/settings.local.json
+
+# AIOX runtime logs and handoffs
+.aiox/logs/
+.aiox/handoffs/
+
+# Obsidian UI caches (not for versioning)
+Cerebelo/.obsidian/workspace.json
+Cerebelo/.obsidian/workspace-mobile.json
+Cerebelo/.obsidian/workspaces.json
+Cerebelo/.obsidian/cache
+Cerebelo/.obsidian/graph.json
+
+# Polling daemon runtime artifacts
+tools/polling/paused
+tools/polling/state.json
+tools/polling/heartbeat.json
+tools/polling/.env.local
+tools/polling/__pycache__/
+**/__pycache__/
+*.pyc
+
+# Client data (showcase repo excludes all client deliverables)
+clientes/

@@ -1,0 +1,107 @@
+squad:
+  id: kll-juridico
+  name: Squad Jurídico
+  version: 1.0.0
+  owner: leonardo@kll
+  layer: L2
+  director: dir-juridico
+  qa_agent: qa-juridico
+  description: >
+    Squad jurídico de execução. Área REGULADA — todo output é análise técnica
+    preliminar e NÃO substitui parecer de advogado(a) registrado(a) na OAB.
+    Disclaimer obrigatório em todo agente e todo template.
+  regulated: true
+  regulation_authority: OAB
+  disclaimer: |
+    Este output é uma análise técnica preliminar produzida por agente assistido
+    por IA e NÃO substitui parecer de advogado(a) registrado(a) na OAB. Toda
+    decisão jurídica final deve passar por profissional habilitado responsável
+    pelo caso. Base legal citada deve ser conferida em sua versão vigente.
+
+agents:
+  - id: jur-contracts
+    file: agents/jur-contracts.md
+    role: Análise e redação de contratos
+  - id: jur-trabalhista
+    file: agents/jur-trabalhista.md
+    role: Direito trabalhista (CLT, eSocial, rescisões, acordos)
+  - id: jur-empresarial
+    file: agents/jur-empresarial.md
+    role: Societário, M&A, governança, contratos sociais
+  - id: jur-compliance
+    file: agents/jur-compliance.md
+    role: Compliance, LGPD, ESG, políticas internas
+
+dependencies:
+  upstream:
+    - layer: L0
+      agent: kll-master
+    - layer: L1
+      agent: dir-juridico
+  downstream:
+    - layer: L3
+      agent: qa-juridico
+    - layer: L5
+      agents: [comm-clickup, comm-drive, comm-telegram, comm-gmail]
+  context:
+    - layer: L4
+      agent: mem-context-loader
+
+stack:
+  llm: anthropic-claude-sonnet
+  orchestration: kll-master
+  state: clickup
+  storage: gdrive
+  rag: qdrant
+  observability: langfuse
+
+tasks:
+  - revisar-contrato
+  - redigir-contrato-padrao
+  - checklist-lgpd
+  - parecer-trabalhista-rapido
+
+templates:
+  - contrato-prestacao-servicos
+  - contrato-nda
+  - checklist-lgpd
+  - parecer-juridico-padrao
+
+checklists:
+  - qa-juridico
+
+orchestration_agents:
+  director:
+    id: dir-juridico
+    file: agents/dir-juridico.md
+    layer: L1
+  orchestrator:
+    id: squad-orchestrator
+    file: agents/squad-orchestrator.md
+    layer: L2-orchestrator
+  qa:
+    id: qa-juridico
+    file: agents/qa-juridico.md
+    layer: L3
+
+orchestration:
+  mode: routing
+  sequence:
+    - jur-compliance
+    - jur-contracts
+    - jur-empresarial
+    - jur-trabalhista
+  resume_map:
+    Briefing: __original_agent__
+    Pesquisa: __original_agent__
+    Execução: __original_agent__
+    QA: qa-juridico
+    Tudo: __original_agent__
+
+tags:
+  - orchestrated
+  - phase-1-mvp
+  - regulated
+
+brand:
+  icon: '⚖️'
